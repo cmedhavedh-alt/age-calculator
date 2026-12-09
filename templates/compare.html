@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('compare_title') }}{% endblock %}
+{% block main %}
+    <h1>{{ t('compare_title') }}</h1>
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if summary %}
+        <section class="card">
+            <h2>{{ t('compare_result') }}</h2>
+            <p>{{ summary }}</p>
+            <p>{{ ages }}</p>
+        </section>
+    {% endif %}
+
+    <form class="card" action="{{ url_for('compare') }}" method="post">
+        <h2>{{ t('first_person') }}</h2>
+        <input type="text" name="name1" placeholder="{{ t('name_optional') }}" maxlength="30">
+        <input type="number" name="day1" placeholder="{{ t('day') }}" min="1" max="31" required>
+        <input type="number" name="month1" placeholder="{{ t('month') }}" min="1" max="12" required>
+        <input type="number" name="year1" placeholder="{{ t('year') }}" min="1900" max="9999" required>
+
+        <h2>{{ t('second_person') }}</h2>
+        <input type="text" name="name2" placeholder="{{ t('name_optional') }}" maxlength="30">
+        <input type="number" name="day2" placeholder="{{ t('day') }}" min="1" max="31" required>
+        <input type="number" name="month2" placeholder="{{ t('month') }}" min="1" max="12" required>
+        <input type="number" name="year2" placeholder="{{ t('year') }}" min="1900" max="9999" required>
+
+        <button type="submit">{{ t('compare_button') }}</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">{{ t('back_home') }}</a></p>
+{% endblock %}

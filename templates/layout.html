@@ -1,0 +1,50 @@
+{# AI assistance: Claude helped fix the theme toggle script in this file. #}
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ direction }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}{% endblock %}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+        <script>
+            (function () {
+                const theme = localStorage.getItem("theme") || "light";
+                document.documentElement.setAttribute("data-theme", theme);
+            })();
+        </script>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <nav>
+            <div class="nav-actions">
+                <a href="{{ url_for('set_language', code=other_lang) }}">{{ t('switch_language') }}</a>
+                <button type="button" id="theme-toggle"></button>
+            </div>
+        </nav>
+        <main>{% block main %}{% endblock %}</main>
+        <script>
+            const themeToggle = document.getElementById("theme-toggle");
+            let savedTheme = localStorage.getItem("theme") || "light";
+
+            const labels = {
+                dark: "{{ t('light_mode') }}",
+                light: "{{ t('dark_mode') }}"
+            };
+
+            function applyTheme() {
+                document.documentElement.setAttribute("data-theme", savedTheme);
+                themeToggle.textContent = savedTheme === "dark" ? labels.dark : labels.light;
+            }
+
+            applyTheme();
+
+            themeToggle.addEventListener("click", function () {
+                savedTheme = savedTheme === "dark" ? "light" : "dark";
+                localStorage.setItem("theme", savedTheme);
+                applyTheme();
+            });
+        </script>
+    </body>
+</html>

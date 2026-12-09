@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('result_title') }}{% endblock %}
+{% block main %}
+    <section class="card hero">
+        <h1>{{ t('your_age') }}</h1>
+        <p class="big">{{ duration }}</p>
+        <p class="meta">{{ t('born_on') }} {{ weekday }} &middot; {{ t('zodiac_label') }}: {{ zodiac }}</p>
+    </section>
+
+    <section class="card">
+        <ul class="stats">
+            <li><span>{{ t('in_months') }}</span><strong>{{ "{:,}".format(total_months) }}</strong></li>
+            <li><span>{{ t('in_weeks') }}</span><strong>{{ "{:,}".format(total_weeks) }}</strong></li>
+            <li><span>{{ t('in_days') }}</span><strong>{{ "{:,}".format(total_days) }}</strong></li>
+            <li><span>{{ t('in_hours') }}</span><strong>{{ "{:,}".format(total_hours) }}</strong></li>
+            <li><span>{{ t('in_minutes') }}</span><strong>{{ "{:,}".format(total_minutes) }}</strong></li>
+            <li><span>{{ t('in_seconds') }}</span><strong>{{ "{:,}".format(total_seconds) }}</strong></li>
+        </ul>
+    </section>
+
+    {% if hijri %}
+        <section class="card">
+            <details>
+                <summary>{{ t('hijri_summary') }}</summary>
+                <p>{{ t('hijri_born') }}: {{ hijri.birth }}</p>
+                <p>{{ t('hijri_age') }}: {{ hijri.age }}</p>
+                <p><small>{{ t('hijri_note') }}</small></p>
+            </details>
+        </section>
+    {% endif %}
+
+    <section class="card">
+        <h2>{{ t('next_birthday_heading') }}</h2>
+        <p>{{ birthday_text }}</p>
+    </section>
+
+    {% if last_milestone or next_milestone %}
+        <section class="card">
+            <h2>{{ t('milestones_heading') }}</h2>
+            {% if last_milestone %}
+                <p>{{ last_milestone }}</p>
+            {% endif %}
+            {% if next_milestone %}
+                <p>{{ next_milestone }}</p>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    {% if person %}
+        <section class="card">
+            <h2>{{ t('person_heading') }}</h2>
+            <p>{{ person.text }} ({{ person.year_text }})</p>
+        </section>
+    {% endif %}
+
+    {% if happening %}
+        <section class="card">
+            <h2>{{ t('event_heading') }}</h2>
+            <p>{{ happening.text }} ({{ happening.year_text }})</p>
+        </section>
+    {% endif %}
+
+    <p class="actions"><a class="button" href="{{ url_for('index') }}">{{ t('new_calc') }}</a></p>
+{% endblock %}
